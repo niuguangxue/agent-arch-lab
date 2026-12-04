@@ -1,0 +1,53 @@
+
+# LLM 本身没有记忆
+# 持久化会话信息，把messages落地到磁盘，每轮都落一次
+import json, os, pathlib
+
+from openai import OpenAI
+
+# 存放会话文件
+SAVE = pathlib.Path(__file__).parent / "data" / "session.json"
+
+def save():
+    SAVE.parent.mkdir(exist_ok=True)
+    tmp = SAVE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(messages, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, SAVE)
+
+if __name__ == "__main__":
+    client = OpenAI(api_key=os.environ["DOUBAO_API_KEY"],
+                        base_url="https://ark.cn-beijing.volces.com/api/v3")
+
+    if SAVE.exists():
+        try:
+            messages = json.loads(SAVE.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            messages = []
+    else:
+        messages = []
+    # 输入 /exit 退出
+
+    while True:
+        user_input = input("你> ").strip()
+        if not user_input:
+            continue
+        if user_input in ("/exit"):
+            break
+
+        # 1. 先把这句话追加进历史
+        messages.append({"role":"user","content":user_input})
+
+        # 2. 带着完整历史发请求，而不是只发当前这一句
+        resp = client.chat.completions.create(
+            model=os.environ.get("ARK_MODEL", "doubao-seed-2-1-pro-260915"),
+            messages=messages,
+        )
+        reply = resp.choices[0].message.content
+
+         # 3. 模型说过的话也要存进历史，否则下一轮它不记得自己刚答了什么
+        messages.append({"role":"assistant","content":reply})
+
+        # 4. 保存会话信息
+        save()
+        print("-" * 40 + str(resp.usage))
+        print(reply)
