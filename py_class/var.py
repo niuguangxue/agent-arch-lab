@@ -4,6 +4,9 @@ class A:
     def __init__(self, y :int):
         self.y = y              # 实例属性：每个实例各有一份
 
+    def get(self):
+        return self.x
+
 a = A(3)
 print(a.x,a.y)
 print(a.__dict__) #{'y': 3}
@@ -17,4 +20,4 @@ b = A(5)
 print(b.x,b.y)
 print(b.__dict__) #{'y': 5}
 print(A.x)        #还是1
-
+print(A.get(b))
