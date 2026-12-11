@@ -1,0 +1,3 @@
+{"t": 0.0, "event": "run_start", "task_id": "v5-tokens", "goal": "土豆 3 斤、白菜 2 斤，一共多少钱？", "budget": {"steps": 0, "max_steps": 12, "tokens": 0, "max_tokens": 10, "seconds": 0.0, "max_seconds": 120.0}}
+{"t": 0.0, "event": "step", "task_id": "v5-tokens", "idx": 1, "kind": "tool", "tool": "get_price", "args": {"item": "土豆"}, "observation": {"item": "土豆", "unit_price": 3.5}, "ok": true, "error_type": null}
+{"t": 0.0, "event": "run_end", "task_id": "v5-tokens", "ok": false, "stop_reason": "budget_tokens", "steps": 1, "max_steps": 12, "tokens": 46, "max_tokens": 10, "seconds": 0.0, "max_seconds": 120.0}

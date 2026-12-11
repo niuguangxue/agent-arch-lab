@@ -1,0 +1,3 @@
+{"t": 0.0, "event": "run_start", "task_id": "v7-fatal", "goal": "拉取远端数据并汇总", "conditions": ["answer_equals"]}
+{"t": 0.0, "event": "step", "task_id": "v7-fatal", "idx": 1, "kind": "tool", "tool": "fetch", "args": {"url": "http://api"}, "ok": false, "error_type": "transient", "retries": 2, "observation": "模拟网络抖动，503"}
+{"t": 0.0, "event": "run_end", "task_id": "v7-fatal", "ok": false, "stop_reason": "fatal", "steps": 1, "tokens": 112, "facts": 0}

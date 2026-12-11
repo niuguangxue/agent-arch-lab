@@ -33,7 +33,7 @@ def log_usage(turn, usage, est_prompt, history_len):
 # 预算， 事前检查+事后记账
 class Budget:
     """对话预算：轮数、累计token、单词promto上限"""
-    def __init__(self, max_requests=20, max_tokens=3000, max_prompt_tokens=2000):
+    def __init__(self, max_requests=20, max_tokens=30000, max_prompt_tokens=3000):
         self.max_requests = max_requests
         self.max_tokens = max_tokens
         self.max_prompt_tokens = max_prompt_tokens
@@ -60,7 +60,7 @@ def est_tokens(text):
     """粗估 一个中文1个token，其他4字符一个token"""
     cjk = sum(1 for ch in text if "\u4e00" <= ch <= "\u9fff")
     other = len(text) - cjk
-    return cjk + max(1, other /  4)
+    return cjk + max(1, other //  4) # 取整
 
 def est_messages_tokens(messages):
     """争端历史的估算，每条消息额外算4个结构开销"""
@@ -110,7 +110,7 @@ def main():
         user_input = input("你> ").strip()
         if not user_input:
             continue
-        if user_input in ("/exit"):
+        if user_input.lower() in ("/exit","/quit","/q"):
             break
 
         messages.append({"role":"user","content":user_input})
@@ -183,5 +183,5 @@ def test():
             break
 
 if __name__ == "__main__":
-    #main()
-    test()
+    main()
+    #test()
